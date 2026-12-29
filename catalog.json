@@ -1,8 +1,8 @@
 {
   "settings": {
-    "new_badge_days": 15,
+    "new_badge_days": 30,
     "low_stock_threshold": 2,
-    "sort_mode": "priority_then_newest"
+    "sort_mode": "price_asc"
   },
   "items": [
     {
