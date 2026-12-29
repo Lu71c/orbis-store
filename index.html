@@ -20,16 +20,16 @@
 <body data-orbis-site="orbis-store">
 
     <!-- ======================================================================
-1. ANNOUNCEMENT BAR (Spedizioni e Valori)
+         1. ANNOUNCEMENT BAR (Spedizioni e Valori)
          ====================================================================== -->
     <!-- ORBIS-SECTION: announcement | Barra Annunci & Spedizioni -->
-    <div class="announcement-bar">
+    <div class="announcement-bar" data-orbis-section="announcement">
         <!-- ORBIS-DESC --><span>Spedizione espressa gratuita per ordini superiori a € 50 &bull; Consegna in 24/48h</span><!-- /ORBIS-DESC -->
     </div>
     <!-- /ORBIS-SECTION: announcement -->
 
     <!-- ======================================================================
-2. HEADER & NAVIGAZIONE (Desktop & Mobile)
+         2. HEADER & NAVIGAZIONE (Desktop & Mobile)
          ====================================================================== -->
     <header id="mainHeader">
         <div class="header-left">
@@ -66,9 +66,9 @@
         <nav class="drawer-links">
             <a href="#prodotti" class="mobile-nav-link">Tutti i Prodotti</a>
             <a href="#valori" class="mobile-nav-link">I Nostri Valori</a>
-            <a href="#" class="mobile-nav-link open-info-trigger" data-modal="ingredienti">I Nostri Principi Attivi</a>
-            <a href="#" class="mobile-nav-link open-info-trigger" data-modal="spedizioni">Spedizioni &amp; Resi</a>
-            <a href="#" class="mobile-nav-link open-info-trigger" data-modal="contatti">Contatti &amp; Boutique</a>
+            <a href="#" class="mobile-nav-link open-info-trigger" data-modal="ingredienti" data-orbis-track="info-modal-ingredienti" data-orbis-label="Info Store: Principi Attivi">I Nostri Principi Attivi</a>
+            <a href="#" class="mobile-nav-link open-info-trigger" data-modal="spedizioni" data-orbis-track="info-modal-spedizioni" data-orbis-label="Info Store: Spedizioni e Resi">Spedizioni &amp; Resi</a>
+            <a href="#" class="mobile-nav-link open-info-trigger" data-modal="contatti" data-orbis-track="info-modal-contatti" data-orbis-label="Info Store: Contatti e Boutique">Contatti &amp; Boutique</a>
         </nav>
         <div class="drawer-footer">
             <p>AURA Clean Aesthetics &bull; Roma &bull; Milano</p>
@@ -76,10 +76,10 @@
     </div>
 
     <!-- ======================================================================
-3. HERO PRINCIPALE
+         3. HERO PRINCIPALE
          ====================================================================== -->
     <!-- ORBIS-SECTION: hero | Hero & Copertina Principale -->
-    <section class="hero" style="background-image: url('img/aura.hero[1].webp');">
+    <section class="hero" data-orbis-section="hero" style="background-image: url('img/aura.hero[1].webp');">
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <!-- ORBIS-SUBTITLE --><span class="hero-tag">Rituale Botanico Essenziale</span><!-- /ORBIS-SUBTITLE -->
@@ -94,14 +94,14 @@
     <!-- /ORBIS-SECTION: hero -->
 
     <!-- ======================================================================
-4. VETRINA PRODOTTI CON RICERCA E CATEGORIE
+         4. VETRINA PRODOTTI CON RICERCA E CATEGORIE
          ====================================================================== -->
     <main class="store-container" id="prodotti">
         
         <!-- Intestazione e Controlli E-commerce -->
         <div class="store-header">
             <!-- ORBIS-SECTION: store-intro | Vetrina Prodotti - Intestazione -->
-            <div class="store-intro">
+            <div class="store-intro" data-orbis-section="store-intro">
                 <!-- ORBIS-SUBTITLE --><span class="section-tag">Catalogo Esclusivo</span><!-- /ORBIS-SUBTITLE -->
                 <!-- ORBIS-TITLE --><h2>La Collezione Trattamenti</h2><!-- /ORBIS-TITLE -->
                 <!-- ORBIS-DESC --><p>20 formule studiate per integrarsi sinergicamente nella tua routine quotidiana.</p><!-- /ORBIS-DESC -->
@@ -117,11 +117,11 @@
 
             <!-- Filtri a Pillola per Categoria -->
             <div class="category-filters" id="categoryFilters">
-                <button class="filter-pill active" data-filter="all">Tutti (20)</button>
-                <button class="filter-pill" data-filter="detersione">Detersione &amp; Prep</button>
-                <button class="filter-pill" data-filter="sieri">Sieri &amp; Booster</button>
-                <button class="filter-pill" data-filter="viso">Creme &amp; Viso</button>
-                <button class="filter-pill" data-filter="corpo">Corpo &amp; Mani</button>
+                <button class="filter-pill active" data-filter="all" data-orbis-track="filtro-store-all" data-orbis-label="Filtro Catalogo: Tutti">Tutti (20)</button>
+                <button class="filter-pill" data-filter="detersione" data-orbis-track="filtro-store-detersione" data-orbis-label="Filtro Catalogo: Detersione e Prep">Detersione &amp; Prep</button>
+                <button class="filter-pill" data-filter="sieri" data-orbis-track="filtro-store-sieri" data-orbis-label="Filtro Catalogo: Sieri e Booster">Sieri &amp; Booster</button>
+                <button class="filter-pill" data-filter="viso" data-orbis-track="filtro-store-viso" data-orbis-label="Filtro Catalogo: Creme e Viso">Creme &amp; Viso</button>
+                <button class="filter-pill" data-filter="corpo" data-orbis-track="filtro-store-corpo" data-orbis-label="Filtro Catalogo: Corpo e Mani">Corpo &amp; Mani</button>
             </div>
         </div>
 
@@ -519,10 +519,10 @@
     </main>
 
     <!-- ======================================================================
-5. SEZIONE VALORI & FILOSOFIA DI BRAND
+         5. SEZIONE VALORI & FILOSOFIA DI BRAND
          ====================================================================== -->
     <!-- ORBIS-SECTION: valori | Valori & Filosofia di Brand -->
-    <section class="brand-values-section" id="valori">
+    <section class="brand-values-section" id="valori" data-orbis-section="valori">
         <div class="values-header">
             <!-- ORBIS-SUBTITLE --><span class="section-tag">I Nostri Standard</span><!-- /ORBIS-SUBTITLE -->
             <!-- ORBIS-TITLE --><h2>La promessa di formulazione AURA</h2><!-- /ORBIS-TITLE -->
@@ -550,7 +550,7 @@
     <!-- /ORBIS-SECTION: valori -->
 
     <!-- ======================================================================
-6. CARRELLO LATERALE POTENZIATO (+ e - quantità)
+         6. CARRELLO LATERALE POTENZIATO (+ e - quantità)
          ====================================================================== -->
     <div class="cart-backdrop" id="cartBackdrop"></div>
     <aside class="cart-sidebar" id="cartSidebar" aria-label="Carrello della spesa">
@@ -595,7 +595,7 @@
     </aside>
 
     <!-- ======================================================================
-7. MODALE CHECKOUT REALISTICO (DATI + METODO PAGAMENTO)
+         7. MODALE CHECKOUT REALISTICO (DATI + METODO PAGAMENTO)
          ====================================================================== -->
     <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
         <div class="modal-dialog">
@@ -706,7 +706,7 @@
     </div>
 
     <!-- ======================================================================
-8. MODALE INFORMATIVO (Ingredienti, Spedizioni, Contatti)
+         8. MODALE INFORMATIVO (Ingredienti, Spedizioni, Contatti)
          ====================================================================== -->
     <div class="modal-backdrop" id="infoModal" aria-hidden="true">
         <div class="modal-dialog">
@@ -718,10 +718,10 @@
     </div>
 
     <!-- ======================================================================
-9. FOOTER UFFICIALE
+         9. FOOTER UFFICIALE
          ====================================================================== -->
     <!-- ORBIS-SECTION: footer | Footer, Boutique & Contatti -->
-    <footer>
+    <footer data-orbis-section="footer">
         <div class="footer-top">
             <div class="footer-col brand-col">
                 <!-- ORBIS-TITLE --><div class="logo footer-logo">AU<span>R</span>A</div><!-- /ORBIS-TITLE -->
@@ -731,13 +731,13 @@
                 <h4>Esplora</h4>
                 <a href="#prodotti">Tutti i Trattamenti</a>
                 <a href="#valori">I Nostri Principi</a>
-                <a href="#" class="open-info-trigger" data-modal="ingredienti">Glossario Attivi</a>
+                <a href="#" class="open-info-trigger" data-modal="ingredienti" data-orbis-track="info-modal-ingredienti" data-orbis-label="Info Store: Principi Attivi">Glossario Attivi</a>
             </div>
             <div class="footer-col">
                 <h4>Assistenza Clienti</h4>
-                <a href="#" class="open-info-trigger" data-modal="spedizioni">Spedizioni e Consegne</a>
-                <a href="#" class="open-info-trigger" data-modal="resi">Politica di Reso</a>
-                <a href="#" class="open-info-trigger" data-modal="contatti">Contatta il Supporto</a>
+                <a href="#" class="open-info-trigger" data-modal="spedizioni" data-orbis-track="info-modal-spedizioni" data-orbis-label="Info Store: Spedizioni e Resi">Spedizioni e Consegne</a>
+                <a href="#" class="open-info-trigger" data-modal="resi" data-orbis-track="info-modal-resi" data-orbis-label="Info Store: Politica di Reso">Politica di Reso</a>
+                <a href="#" class="open-info-trigger" data-modal="contatti" data-orbis-track="info-modal-contatti" data-orbis-label="Info Store: Contatti e Boutique">Contatta il Supporto</a>
             </div>
             <div class="footer-col">
                 <h4>Boutique &amp; Lab</h4>
