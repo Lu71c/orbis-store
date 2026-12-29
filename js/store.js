@@ -6,11 +6,11 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     /* ==========================================================================
-       0A. ORBIS PRIVACY-FIRST ANALYTICS ENGINE (Card 3 Sito + Card 4 Prodotti)
+       0A. ORBIS PRIVACY-FIRST ANALYTICS ENGINE (Sito + Prodotti)
        Zero Cookie • Zero IP • GDPR-Free
        ========================================================================== */
     const ORBIS_ANALYTICS = (() => {
-        const ENDPOINT = 'https://smith-anchor-untoasted.ngrok-free.dev/api/v1/analytics/hit';
+        const ENDPOINT = 'https://api.siteconsoleorbis.com/api/v1/analytics/hit';
         const SITE_ID = document.body.getAttribute('data-orbis-site') || 'orbis-store';
         const DWELL_MS = 2000; // Soglia minima di permanenza visiva (2 secondi)
         const trackedSessionKeys = new Set();
@@ -28,16 +28,21 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 fetch(url, {
                     method: 'POST',
-                    keepalive: true,
-                    headers: { 'ngrok-skip-browser-warning': 'true' }
+                    keepalive: true
                 }).catch(() => {});
             } catch (_) {
                 if (navigator.sendBeacon) navigator.sendBeacon(url);
             }
         }
 
+        function resolveCurrentPageTarget(pageName) {
+            if (pageName) return String(pageName).trim();
+            const lastSeg = (window.location.pathname || '').split('/').filter(Boolean).pop() || 'index.html';
+            return /\.html?$/i.test(lastSeg) ? lastSeg : 'index.html';
+        }
+
         function trackPageView(pageName) {
-            const cleanPage = (pageName || window.location.pathname.split('/').pop() || 'index.html').trim();
+            const cleanPage = resolveCurrentPageTarget(pageName);
             const dedupKey = `orbis_pv_${SITE_ID}_${cleanPage}`;
             if (sessionStorage.getItem(dedupKey)) return;
             sessionStorage.setItem(dedupKey, '1');
@@ -45,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function observeScrollSections() {
-            const sections = document.querySelectorAll('section[id], [data-orbis-section]');
+            const sections = document.querySelectorAll('[data-orbis-section], section[id]');
             if (!sections.length || !('IntersectionObserver' in window)) return;
 
             const activeTimers = new Map();
@@ -67,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         activeTimers.delete(secId);
                     }
                 });
-            }, { threshold: 0.35 });
+            }, { threshold: 0.2 });
 
             sections.forEach(sec => observer.observe(sec));
         }
@@ -80,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     trackPageView(virtualPageEl.getAttribute('data-orbis-page'));
                 }
 
-                // 2. Pulsanti e CTA Sito
+                // 2. Pulsanti, Filtri e CTA Sito
                 const trackEl = e.target.closest('[data-orbis-track]');
                 if (trackEl) {
                     const trackId = trackEl.getAttribute('data-orbis-track');
@@ -154,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==========================================================================
-1. INTERFACCIA BASE E NAVIGAZIONE MOBILE
+       1. INTERFACCIA BASE E NAVIGAZIONE MOBILE
        ========================================================================== */
     const header = document.getElementById('mainHeader');
     const btnOpenMobile = document.getElementById('openMobileNav');
@@ -186,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(true)));
 
     /* ==========================================================================
-2. LIVE SEARCH E FILTRI CATEGORIA
+       2. LIVE SEARCH E FILTRI CATEGORIA
        ========================================================================== */
     const searchInput = document.getElementById('storeSearch');
     const clearSearchBtn = document.getElementById('clearSearch');
@@ -255,7 +260,6 @@ document.addEventListener('DOMContentLoaded', () => {
             targetPill.classList.add('active');
 
             currentCategory = targetPill.getAttribute('data-filter') || 'all';
-            ORBIS_ANALYTICS.trackCustom(`filtro-store-${currentCategory}`, `Filtro Catalogo: ${targetPill.textContent.trim()}`);
             filterStore();
         });
     });
@@ -276,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-3. GESTIONE CARRELLO (Add, Remove, Qty, LocalStorage, Progress Bar)
+       3. GESTIONE CARRELLO (Add, Remove, Qty, LocalStorage, Progress Bar)
        ========================================================================== */
     let cart = [];
     const STORAGE_KEY = 'aura_store_cart_v2';
@@ -458,7 +462,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-4. MODALE CHECKOUT REALISTICO
+       4. MODALE CHECKOUT REALISTICO
        ========================================================================== */
     const openCheckoutBtn = document.getElementById('openCheckoutBtn');
     const checkoutModal = document.getElementById('checkoutModal');
@@ -563,7 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-5. MODALI INFORMATIVI (Ingredienti, Spedizioni, Contatti)
+       5. MODALI INFORMATIVI (Ingredienti, Spedizioni, Contatti)
        ========================================================================== */
     const infoModal = document.getElementById('infoModal');
     const infoModalBody = document.getElementById('infoModalBody');
@@ -653,7 +657,6 @@ document.addEventListener('DOMContentLoaded', () => {
         trigger.addEventListener('click', (e) => {
             e.preventDefault();
             const modalType = e.currentTarget.getAttribute('data-modal');
-            ORBIS_ANALYTICS.trackCustom(`info-modal-${modalType}`, `Info Store: ${modalType}`);
             toggleMobileMenu(true);
             toggleInfoModal(true, modalType);
         });
